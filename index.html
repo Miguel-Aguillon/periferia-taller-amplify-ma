@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del taller práctico de AWS Amplify · Periferia IT Group</title>
-<meta name="claude:search" content="Guía interactiva en cinco etapas para publicar una tarjeta digital con AWS Amplify desde GitHub y actualizarla con un commit. Incluye capturas reales de GitHub con marcadores, ilustraciones de la consola de AWS, listas de comprobación, glosario, recursos y un video del recorrido. Es un tutorial paso a paso de un taller práctico.">
 <meta name="description" content="Tutorial en cinco etapas para publicar una tarjeta digital con AWS Amplify desde GitHub y actualizarla con un commit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
@@ -54,13 +53,14 @@ nav.side h2{font-size:.78rem;text-transform:uppercase;letter-spacing:1.4px;color
 nav.side ol{list-style:none;margin:0;padding:0}
 nav.side a{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.35}
 nav.side a .n{flex:0 0 26px;height:26px;border-radius:50%;background:#e6efec;color:var(--teal);font:700 .8rem var(--head);display:flex;align-items:center;justify-content:center}
-nav.side a .ok{margin-left:auto;color:var(--green);font-weight:700}
+nav.side a .ok{margin-left:auto;align-self:center;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--green)}
 nav.side a:hover{background:#eef5f2}
 nav.side a[aria-current="page"]{background:var(--teal);color:#fff;font-weight:600}
 nav.side a[aria-current="page"] .n{background:var(--bright);color:var(--deep)}
-nav.side a[aria-current="page"] .ok{color:var(--bright)}
+nav.side a[aria-current="page"] .ok{background:var(--bright)}
 nav.side .legend{margin:20px 8px 0;padding:12px;border:1px dashed var(--line);border-radius:10px;font-size:.8rem;color:var(--ink2)}
 nav.side .legend p{margin:.4em 0}
+nav.side .legend a{display:inline;padding:0;border-radius:0;font-size:inherit;color:#0b5c2a;text-decoration:underline}
 main{padding:30px clamp(18px,4vw,52px) 60px;max-width:1040px;width:100%;min-width:0}
 
 /* Secciones */
@@ -71,10 +71,12 @@ main{padding:30px clamp(18px,4vw,52px) 60px;max-width:1040px;width:100%;min-widt
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
 .lead{font-size:1.05rem;max-width:760px}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:6px;border:1px solid;white-space:nowrap;vertical-align:middle}
-.st.doc{background:#e8f7ec;border-color:#5aa86e;color:#13562a}.st.doc::before{content:"✓"}
-.st.pend{background:var(--warn-bg);border-color:var(--warn-line);color:#6b4f00}.st.pend::before{content:"⏳"}
-.st.ilu{background:#eef0ff;border-color:#6b72c9;color:#2f357a}.st.ilu::before{content:"◇"}
-.st.real{background:#dff7e6;border-color:#15601d;color:#0c3d14}.st.real::before{content:"●"}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.st.doc{background:#e8f7ec;border-color:#5aa86e;color:#13562a}
+.st.pend{background:var(--warn-bg);border-color:var(--warn-line);color:#6b4f00}
+.st.ilu{background:#eef0ff;border-color:#6b72c9;color:#2f357a}.st.ilu::before{background:transparent;border:1.5px solid currentColor;width:6px;height:6px}
+.st.real{background:#dff7e6;border-color:#15601d;color:#0c3d14}
+a.st{text-decoration:none}a.st:hover{text-decoration:underline}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -113,7 +115,7 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0}
 ol.steps>li{counter-increment:s;position:relative;padding:16px 20px 14px 72px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px;transition:border-color .2s,background .2s}
 ol.steps>li::before{content:counter(s);position:absolute;left:18px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--teal);color:var(--bright);font:700 1rem var(--head);display:flex;align-items:center;justify-content:center}
 ol.steps>li.is-done{border-color:#8fd3a2;background:#f6fcf8}
-ol.steps>li.is-done::before{content:"✓";background:var(--green);color:#fff}
+ol.steps>li.is-done::before{background:var(--green);color:#fff}
 .sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:6px}
 .sh h3{margin:0;font-size:1.08rem;flex:1 1 260px}
 label.done{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--ink2);background:#f0f5f3;border:1px solid var(--line);border-radius:20px;padding:4px 12px 4px 8px;cursor:pointer;white-space:nowrap}
@@ -122,7 +124,7 @@ li.is-done label.done{background:var(--ok-bg);border-color:var(--ok-line);color:
 dl.sd{display:grid;grid-template-columns:178px 1fr;gap:5px 14px;margin:8px 0 0;font-size:.95rem}
 dl.sd dt{font-weight:700;color:var(--ink2);display:flex;gap:6px;align-items:baseline}
 dl.sd dt::before{font-size:.85em}
-dl.sd dt.q::before{content:"▶"} dl.sd dt.d::before{content:"⌖"} dl.sd dt.e::before{content:"◎"} dl.sd dt.c::before{content:"✓"}
+
 dl.sd dd{margin:0}
 @media (max-width:640px){dl.sd{grid-template-columns:1fr}dl.sd dd{margin-bottom:6px}ol.steps>li{padding-left:16px;padding-top:62px}ol.steps>li::before{top:14px}}
 .more{margin-top:10px;border:0;background:transparent}
@@ -160,7 +162,7 @@ pre code{background:none;padding:0;color:inherit}
 .checklist label{display:flex;gap:14px;align-items:center;padding:11px 16px;cursor:pointer}
 .checklist input{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto}
 .checklist input:checked+span{color:var(--ink2)}
-.checklist input:checked+span::after{content:" ✓ hecho";font-weight:700;color:var(--green)}
+.checklist input:checked+span::after{content:" · hecho";font-weight:700;color:var(--green)}
 .cl-status{font-weight:700;color:var(--teal)}
 
 /* Glosario */
@@ -175,7 +177,7 @@ dl.glos dd{margin:2px 0 0}
 .res h3{margin-top:1.2em}
 .res ul{padding-left:1.2em}
 .res li{margin:.3em 0}
-.ext::after{content:" ↗";font-size:.85em}
+.ext::after{content:" (externo)";font-size:.78em;color:var(--ink2)}
 .auth{font-size:.76rem;font-weight:700;color:#6b4f00;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:5px;padding:0 6px;margin-left:4px;white-space:nowrap}
 
 /* Medios */
@@ -203,7 +205,7 @@ footer.site{border-top:1px solid var(--line);padding:20px clamp(18px,4vw,52px);f
 /* ===== v2.0: etapas, capturas y listas por etapa ===== */
 .stage-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:6px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0 8px}
-.why .tile h4{display:flex;gap:8px;align-items:center;font-size:1rem}
+.why .tile h4{font-size:1rem}
 .why .tile h4 span{flex:0 0 26px;height:26px;border-radius:50%;background:var(--teal);color:var(--bright);font:700 .8rem var(--head);display:flex;align-items:center;justify-content:center}
 h3.how{display:flex;align-items:center;gap:10px;margin-top:1.8em}
 h3.how::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--bright);box-shadow:0 0 0 1px var(--green)}
@@ -245,9 +247,19 @@ figure.shot a{color:var(--bright)}
 .mapa b{display:block;font:700 .78rem var(--head);color:var(--green);letter-spacing:1px;text-transform:uppercase}
 .mapa strong{display:block;font-family:var(--head);color:var(--teal);font-size:1.02rem;margin:2px 0}
 .mapa span{font-size:.86rem;color:var(--ink2)}
-.mapa .ok-mark{float:right;color:var(--green);font-weight:700}
+.mapa .ok-mark{float:right;color:var(--green);font-weight:700;font-size:.78rem}
 .trouble h3{margin-top:1.6em}
 nav.side h2.sub{margin-top:18px}
+/* descargas */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.dl a{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--teal);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.dl a:hover{background:#f0f8f4}
+.dl a strong{font-family:Consolas,'Cascadia Mono',monospace;color:var(--teal);font-size:1.05rem}
+.dl a span{font-size:.86rem;color:var(--ink2)}
+.dl a em{font-style:normal;font-weight:700;font-size:.85rem;color:var(--green);margin-top:4px}
+/* pendientes */
+table.pend td:nth-child(2){font-weight:600}table.pend td:nth-child(3){white-space:nowrap}
+table.pend td:last-child{white-space:nowrap}
 .ex-table td:first-child{white-space:nowrap}
 </style>
 </head>
@@ -255,7 +267,7 @@ nav.side h2.sub{margin-top:18px}
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="top">
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">☰ Etapas</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
   <a class="brand" href="#inicio" aria-label="Periferia IT Group · ir a la bienvenida">
     <img src="https://periferiaitgroup.com/assets/img/periferia-it-group-1.webp" alt="Periferia IT Group" width="136" height="34" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
     <span class="txtlogo" hidden>Periferia <span>IT Group</span></span>
@@ -273,7 +285,7 @@ nav.side h2.sub{margin-top:18px}
 <nav class="side" id="menu" aria-label="Etapas de la guía">
   <h2>Tutorial</h2>
   <ol>
-    <li><a href="#inicio"><span class="n">⌂</span><span>Bienvenida</span></a></li>
+    <li><a href="#inicio"><span class="n">0</span><span>Bienvenida</span></a></li>
     <li><a href="#e1"><span class="n">1</span><span>Comprender lo que vamos a construir</span></a></li>
     <li><a href="#e2"><span class="n">2</span><span>Preparar el repositorio en GitHub</span></a></li>
     <li><a href="#e3"><span class="n">3</span><span>Publicar la tarjeta con AWS Amplify</span></a></li>
@@ -282,15 +294,16 @@ nav.side h2.sub{margin-top:18px}
   </ol>
   <h2 class="sub">Material de apoyo</h2>
   <ol>
-    <li><a href="#video"><span class="n">▶</span><span>Video del recorrido</span></a></li>
-    <li><a href="#glosario"><span class="n">A</span><span>Glosario</span></a></li>
-    <li><a href="#recursos"><span class="n">↗</span><span>Recursos oficiales</span></a></li>
+    <li><a href="#pendientes"><span class="n">P</span><span>Pendientes de prueba</span></a></li>
+    <li><a href="#video"><span class="n">V</span><span>Video del recorrido</span></a></li>
+    <li><a href="#glosario"><span class="n">G</span><span>Glosario</span></a></li>
+    <li><a href="#recursos"><span class="n">R</span><span>Recursos oficiales</span></a></li>
   </ol>
   <div class="legend" aria-label="Leyenda de estados">
     <p><strong>Marcas de la guía</strong></p>
     <p><span class="st real">Probado</span> Comprobado en la interfaz real.</p>
     <p><span class="st doc">Documentado</span> Según la documentación oficial.</p>
-    <p><span class="st pend">Pendiente de prueba</span> Falta probarlo en la cuenta AWS de la empresa.</p>
+    <p><span class="st pend">Pendiente de prueba</span> Falta probarlo en la cuenta AWS de la empresa. <a href="#pendientes">Ver qué falta</a>.</p>
     <p><span class="st ilu">Ilustrativo</span> Esquema o ejemplo, no es una pantalla real.</p>
   </div>
 </nav>
@@ -303,16 +316,16 @@ nav.side h2.sub{margin-top:18px}
     <div class="kicker">Periferia IT Group · Taller práctico</div>
     <h1 id="t-inicio">Publica tu tarjeta digital con <em>AWS Amplify</em> y actualízala desde GitHub</h1>
     <p>En este taller subes una página web sencilla a GitHub, la publicas en Internet con AWS Amplify y después la cambias con un commit para ver cómo Amplify publica la versión nueva.</p>
-    <div class="facts"><span>⏱ 60–75 min</span><span>Nivel básico</span><span>Solo navegador</span><span>5 etapas</span></div>
-    <a class="btn" href="#e1">Comenzar →</a>
+    <div class="facts"><span>Duración: 60–75 min</span><span>Nivel básico</span><span>Solo navegador</span><span>5 etapas</span></div>
+    <a class="btn" href="#e1">Comenzar</a>
     <a class="btn ghost" href="#video" style="margin-left:8px">Ver el video del recorrido</a>
   </div>
 
   <div class="grid g2" style="margin-top:18px">
-    <div class="tile"><h4>🎯 Objetivo</h4><p>Publicar una tarjeta digital en una dirección pública y actualizarla sin tocar ningún servidor.</p></div>
-    <div class="tile"><h4>✅ Resultado esperado</h4><p>Tu tarjeta visible en <code>https://&lt;nombre-de-tu-app&gt;.amplify.app</code> y, tras tu commit, la misma dirección con el cargo nuevo.</p></div>
-    <div class="tile"><h4>🧰 Requisitos</h4><p>Computador con Internet y Chrome o Edge, una cuenta de GitHub (gratuita) y el acceso a AWS que te asigne la empresa.</p></div>
-    <div class="tile"><h4>🚫 No necesitas</h4><p>Instalar programas, saber programar ni introducir datos de pago.</p></div>
+    <div class="tile"><h4>Objetivo</h4><p>Publicar una tarjeta digital en una dirección pública y actualizarla sin tocar ningún servidor.</p></div>
+    <div class="tile"><h4>Resultado esperado</h4><p>Tu tarjeta visible en <code>https://&lt;nombre-de-tu-app&gt;.amplify.app</code> y, tras tu commit, la misma dirección con el cargo nuevo.</p></div>
+    <div class="tile"><h4>Requisitos</h4><p>Un computador con Internet y Chrome o Edge, una cuenta gratuita de GitHub y el acceso a AWS que te asigne la empresa.</p></div>
+    <div class="tile"><h4>No necesitas</h4><p>Instalar programas, saber programar ni introducir datos de pago. Los dos archivos de la tarjeta se descargan desde esta guía.</p></div>
   </div>
 
   <h2 style="font-size:1.4rem;margin-top:1.4em">Las 5 etapas</h2>
@@ -335,9 +348,9 @@ nav.side h2.sub{margin-top:18px}
   </div>
   <div class="note info" role="note">
     <strong>Estado de esta guía</strong>
-    <p>La parte de GitHub (etapas 2 y 4) se probó en la interfaz real y las capturas son reales. La parte de AWS (etapas 3, 4 y 5) sigue la documentación oficial consultada el 15/12/2026, pero <strong>todavía no se ha ejecutado en la cuenta de la empresa</strong>: esos pasos llevan la marca <span class="st pend">Pendiente de prueba</span> y no tienen capturas reales.</p>
+    <p>Los pasos de GitHub (etapas 2 y 4) se probaron en la interfaz real y sus capturas son reales. Los pasos de AWS (etapas 3, 4 y 5) siguen la documentación oficial consultada el 15/12/2026, pero <strong>todavía no se han ejecutado en la cuenta de la empresa</strong>. Llevan la marca <span class="st pend">Pendiente de prueba</span> y no tienen capturas reales. El detalle de lo que falta, lo que se necesita y cuándo se dará por validado está en <a href="#pendientes">Pendientes de prueba</a>.</p>
   </div>
-  <div class="pager"><span></span><a class="btn" href="#e1">Comenzar: etapa 1 →</a></div>
+  <div class="pager"><span></span><a class="btn" href="#e1">Comenzar con la etapa 1 →</a></div>
 </section>
 
 <!-- ================= ETAPA 1 ================= -->
@@ -346,9 +359,9 @@ nav.side h2.sub{margin-top:18px}
   <h2 id="t-e1">Comprender lo que vamos a construir</h2>
 
   <div class="why">
-    <div class="tile"><h4><span>?</span>Qué estamos haciendo</h4><p>Conocer el resultado final y las tres piezas del taller: la tarjeta, GitHub y AWS Amplify.</p></div>
-    <div class="tile"><h4><span>!</span>Por qué lo hacemos</h4><p>Si entiendes cómo se conectan, cada clic de las etapas siguientes tendrá sentido y sabrás dónde buscar si algo falla.</p></div>
-    <div class="tile"><h4><span>⌖</span>Dónde lo hacemos</h4><p>Aquí, en esta guía. Todavía no entras a GitHub ni a AWS.</p></div>
+    <div class="tile"><h4>Qué vamos a hacer</h4><p>Conocer el resultado final y las tres piezas del taller: la tarjeta, GitHub y AWS Amplify.</p></div>
+    <div class="tile"><h4>Para qué sirve</h4><p>Si sabes cómo se conectan, entenderás cada paso de las etapas siguientes y sabrás dónde revisar si algo falla.</p></div>
+    <div class="tile"><h4>Dónde se hace</h4><p>Aquí, en esta guía. Todavía no entras a GitHub ni a AWS.</p></div>
   </div>
 
   <h3 class="how">Cómo funciona</h3>
@@ -424,9 +437,9 @@ nav.side h2.sub{margin-top:18px}
   <div class="meta"><span class="st real">Probado en GitHub el 14 y 15/12/2026</span></div>
 
   <div class="why">
-    <div class="tile"><h4><span>?</span>Qué estamos haciendo</h4><p>Crear tu repositorio <code>tarjeta-digital</code>, subir los dos archivos de la tarjeta y ubicar la línea que cambiarás después.</p></div>
-    <div class="tile"><h4><span>!</span>Por qué lo hacemos</h4><p>Amplify publica lo que hay en un repositorio. Sin repositorio con archivos no hay nada que conectar ni publicar.</p></div>
-    <div class="tile"><h4><span>⌖</span>Dónde lo hacemos</h4><p>En <a class="ext" href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>, con tu sesión iniciada. Los archivos están en la carpeta <code>assets/plantilla-tarjeta/</code> de esta guía.</p></div>
+    <div class="tile"><h4>Qué vamos a hacer</h4><p>Crear tu repositorio <code>tarjeta-digital</code>, subir los dos archivos de la tarjeta y ubicar la línea que cambiarás después.</p></div>
+    <div class="tile"><h4>Para qué sirve</h4><p>Amplify publica lo que hay en un repositorio. Sin repositorio con archivos no hay nada que conectar ni publicar.</p></div>
+    <div class="tile"><h4>Dónde se hace</h4><p>En <a class="ext" href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>, con tu sesión iniciada. Los dos archivos se descargan desde esta guía, en la acción C.</p></div>
   </div>
 
   <h3 class="how">Cómo lo hacemos</h3>
@@ -458,14 +471,19 @@ nav.side h2.sub{margin-top:18px}
     <li>
       <h4>Sube los dos archivos de la tarjeta <span class="st real">Probado</span></h4>
       <span class="where">Tu repositorio → Add file → Upload files</span>
-      <p>Los archivos están en la carpeta <code>assets/plantilla-tarjeta/</code> de esta guía. Si recibiste la guía en un ZIP, <strong>descomprímelo primero</strong>: no se pueden subir archivos desde dentro del ZIP.</p>
+      <p><strong>Primero descarga los dos archivos.</strong> Son obligatorios: sin ellos no hay nada que publicar. Guárdalos en una carpeta que encuentres fácil, por ejemplo <em>Descargas</em>, y no les cambies el nombre.</p>
+      <div class="dl" role="group" aria-label="Archivos de la tarjeta para descargar">
+        <a href="assets/plantilla-tarjeta/index.html" download="index.html" type="text/html"><strong>index.html</strong><span>Contenido de la tarjeta: nombre, cargo, descripción y contacto ficticios. 1 KB.</span><em>Descargar index.html</em></a>
+        <a href="assets/plantilla-tarjeta/styles.css" download="styles.css" type="text/css"><strong>styles.css</strong><span>Diseño de la tarjeta: colores, tipografías y espaciado. 1,3 KB.</span><em>Descargar styles.css</em></a>
+      </div>
+      <p style="font-size:.9rem">Comprueba que en tu carpeta quedaron exactamente <code>index.html</code> y <code>styles.css</code>. Si el navegador abre el archivo en lugar de descargarlo, haz clic derecho sobre el botón y elige <strong>Guardar enlace como…</strong>. Si trabajas con la guía en ZIP, también están en <code>assets/plantilla-tarjeta/</code> (descomprime el ZIP antes de subirlos).</p>
       <figure class="shot">
         <div class="shot-img"><img src="assets/capturas/c1_addfile.png" alt="Repositorio en GitHub con el botón Add file abierto mostrando Create new file y Upload files" width="800" height="531" loading="lazy"><span class="mk" data-n="1" style="--x:49.9;--y:27.6;--w:4.3;--h:6.2"></span><span class="mk" data-n="2" style="--x:50.7;--y:38.8;--w:18.2;--h:6.2"></span></div>
         <figcaption><span class="src">Captura real · GitHub · 15/12/2026 · datos personales ocultos</span><ol class="keys"><li><b>1</b>Botón <strong>Add file</strong>, junto al botón verde <em>Code</em>. En ventanas estrechas solo muestra un <strong>+</strong>; no lo confundas con el <strong>+</strong> de la cabecera.</li><li><b>2</b>Elige <strong>Upload files</strong>. En un repositorio recién creado también aparece el enlace <em>uploading an existing file</em>, que lleva al mismo sitio.</li></ol><a href="assets/capturas/c1_addfile.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption>
       </figure>
       <figure class="shot">
         <div class="shot-img"><img src="assets/capturas/c3_upload.png" alt="Página de subida de GitHub con zona para arrastrar archivos, mensaje de commit, opción Commit directly to the main branch y botón Commit changes" width="800" height="531" loading="lazy"><span class="mk" data-n="1" style="--x:44;--y:16.8;--w:13;--h:5"></span><span class="mk" data-n="2" style="--x:10.5;--y:44.2;--w:83.8;--h:6"></span><span class="mk" data-n="3" style="--x:10.5;--y:66.8;--w:29;--h:4.8"></span><span class="mk" data-n="4" style="--x:8.9;--y:78;--w:14.7;--h:6"></span></div>
-        <figcaption><span class="src">Captura real · GitHub · 15/12/2026 · datos personales ocultos</span><ol class="keys"><li><b>1</b>Arrastra <code>index.html</code> y <code>styles.css</code> a la zona superior, o pulsa <strong>choose your files</strong>. Sube <strong>los dos archivos sueltos</strong>, no la carpeta.</li><li><b>2</b>En el campo del mensaje escribe <code>Versión inicial de la tarjeta digital</code>.</li><li><b>3</b>Deja marcada <strong>Commit directly to the main branch</strong>.</li><li><b>4</b>Pulsa <strong>Commit changes</strong>.</li></ol><a href="assets/capturas/c3_upload.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption>
+        <figcaption><span class="src">Captura real · GitHub · 15/12/2026 · datos personales ocultos</span><ol class="keys"><li><b>1</b>Arrastra los dos archivos que descargaste, <code>index.html</code> y <code>styles.css</code>, a la zona superior, o pulsa <strong>choose your files</strong>. Sube <strong>los dos archivos sueltos</strong>, no la carpeta.</li><li><b>2</b>En el campo del mensaje escribe <code>Versión inicial de la tarjeta digital</code>.</li><li><b>3</b>Deja marcada <strong>Commit directly to the main branch</strong>.</li><li><b>4</b>Pulsa <strong>Commit changes</strong>.</li></ol><a href="assets/capturas/c3_upload.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption>
       </figure>
       <p class="expect"><strong>Qué debe aparecer:</strong> la lista de archivos del repositorio con <code>index.html</code> y <code>styles.css</code> en la raíz, no dentro de una carpeta <code>plantilla-tarjeta</code>.</p>
     </li>
@@ -502,7 +520,7 @@ nav.side h2.sub{margin-top:18px}
     <h3>Comprobación de la etapa 2</h3>
     <p class="cnt" aria-live="polite">0 de 5</p>
     <ul class="checklist">
-      <li><label><input type="checkbox" data-k="e2-sesion"><span>Inicié sesión en GitHub.</span></label></li>
+      <li><label><input type="checkbox" data-k="e2-sesion"><span>Inicié sesión en GitHub y descargué <code>index.html</code> y <code>styles.css</code>.</span></label></li>
       <li><label><input type="checkbox" data-k="e2-repo"><span>Creé el repositorio privado <code>tarjeta-digital</code>.</span></label></li>
       <li><label><input type="checkbox" data-k="e2-archivos"><span>Subí <code>index.html</code> y <code>styles.css</code> a la raíz.</span></label></li>
       <li><label><input type="checkbox" data-k="e2-main"><span>El commit quedó en la rama <code>main</code>.</span></label></li>
@@ -516,21 +534,22 @@ nav.side h2.sub{margin-top:18px}
 <section class="mod" id="e3" aria-labelledby="t-e3">
   <div class="kicker">Etapa 3 de 5 · 20–25 min · AWS + GitHub</div>
   <h2 id="t-e3">Publicar la tarjeta con AWS Amplify</h2>
-  <div class="meta"><span class="st pend">Pendiente de prueba en la cuenta de la empresa</span><span class="st doc">Basado en la documentación oficial</span></div>
+  <div class="meta"><a class="st pend" href="#pendientes">Pendiente de prueba en la cuenta de la empresa</a><span class="st doc">Basado en la documentación oficial</span></div>
+  <div class="note warn" role="note"><strong>Esta etapa aún no se ha probado en la cuenta AWS de la empresa</strong><p>Los pasos siguen la documentación oficial, pero falta ejecutarlos con el acceso real. Hasta entonces, las imágenes de AWS son ilustraciones y los resultados esperados no están confirmados. Qué falta y cómo se validará: <a href="#pendientes">Pendientes de prueba</a>.</p></div>
 
   <div class="why">
-    <div class="tile"><h4><span>?</span>Qué estamos haciendo</h4><p>Crear una app en AWS Amplify conectada a tu repositorio y lanzar su primer despliegue.</p></div>
-    <div class="tile"><h4><span>!</span>Por qué lo hacemos</h4><p>Esta conexión es la que permite que Amplify publique la tarjeta ahora y la vuelva a publicar cada vez que hagas un commit en <code>main</code>.</p></div>
-    <div class="tile"><h4><span>⌖</span>Dónde lo hacemos</h4><p>En la consola de AWS (con el acceso de la empresa) y, durante la conexión, en una página de GitHub.</p></div>
+    <div class="tile"><h4>Qué vamos a hacer</h4><p>Crear una app en AWS Amplify conectada a tu repositorio y lanzar su primer despliegue.</p></div>
+    <div class="tile"><h4>Para qué sirve</h4><p>Esta conexión es la que permite que Amplify publique la tarjeta ahora y la vuelva a publicar cada vez que hagas un commit en <code>main</code>.</p></div>
+    <div class="tile"><h4>Dónde se hace</h4><p>En la consola de AWS (con el acceso de la empresa) y, durante la conexión, en una página de GitHub.</p></div>
   </div>
 
   <div class="note info" role="note">
     <strong>Sobre los nombres de los botones</strong>
-    <p>Vienen de la documentación oficial de AWS, en inglés. Si tu consola está en español, busca la opción equivalente. No hay capturas reales de AWS porque la prueba en la cuenta de la empresa está pendiente; el esquema de abajo es una ilustración.</p>
+    <p>Están en inglés, como en la documentación oficial de AWS. Si tu consola está en español, busca la opción equivalente. El esquema de abajo es una ilustración, no una captura.</p>
   </div>
 
   <div class="ilu-wrap">
-    <span class="tag">◇ Ilustración orientativa · no es la interfaz real de AWS</span>
+    <span class="tag">Ilustración orientativa · no es la interfaz real de AWS</span>
     <svg viewBox="0 0 1000 250" role="img" aria-labelledby="iluT iluD" style="width:100%;height:auto;display:block">
       <title id="iluT">Secuencia de la conexión entre Amplify y GitHub</title>
       <desc id="iluD">Esquema de seis pasos: abrir AWS Amplify, elegir Deploy from GitHub, en GitHub dar acceso solo al repositorio tarjeta-digital, volver a Amplify y elegir repositorio y rama main, revisar App name y Root directory, y pulsar Create and Deploy para ver el despliegue en Deployments.</desc>
@@ -558,7 +577,7 @@ nav.side h2.sub{margin-top:18px}
       </g>
     </svg>
   </div>
-  <details class="more"><summary>Ver las pantallas de esta etapa, ilustradas paso a paso (no son capturas reales)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P08_aws_invitacion_correo.png" alt="Correo de invitación" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 8. Acepta la invitación (1) e inicia sesión o crea tu AWS Builder ID. <a href="assets/ilustraciones/P08_aws_invitacion_correo.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P10_aws_consola_buscar_amplify.png" alt="Consola de AWS buscando Amplify" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 10. Buscador (1), AWS Amplify (2) y región (3). <a href="assets/ilustraciones/P10_aws_consola_buscar_amplify.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P11_amplify_deploy_from_github.png" alt="Create app con Deploy from GitHub" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 11. Create app → Deploy from GitHub (1). <a href="assets/ilustraciones/P11_amplify_deploy_from_github.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P12_github_app_only_select_repositories.png" alt="Instalación de la GitHub App" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 12. Only select repositories con tarjeta-digital (1), permisos (2) y confirmar (3). <a href="assets/ilustraciones/P12_github_app_only_select_repositories.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P13_amplify_repositorio_rama.png" alt="Repositorio y rama" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 13. Repositorio (1) y rama main (2). <a href="assets/ilustraciones/P13_amplify_repositorio_rama.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P14_amplify_ajustes_create_and_deploy.png" alt="Ajustes de la app" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 14. App name (1), Root directory ./ (2) y Create and Deploy (3). <a href="assets/ilustraciones/P14_amplify_ajustes_create_and_deploy.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P15_amplify_deployments_estados.png" alt="Deployments" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 15. Estados del despliegue (1) y estado actual (2). <a href="assets/ilustraciones/P15_amplify_deployments_estados.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P16_url_publica_tarjeta.png" alt="Tarjeta en la URL pública" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 16. Tu tarjeta en la URL de producción (1: URL de ejemplo). <a href="assets/ilustraciones/P16_url_publica_tarjeta.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><p style="font-size:.85rem">Los nombres de botones y campos vienen de la documentación oficial; la disposición y los colores son inventados. Se reemplazarán por capturas reales en la prueba en la cuenta de la empresa.</p></div></details>
+  <details class="more"><summary>Ver las pantallas de esta etapa, ilustradas paso a paso (no son capturas reales)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P08_aws_invitacion_correo.png" alt="Correo de invitación" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 8. Acepta la invitación (1) e inicia sesión o crea tu AWS Builder ID. <a href="assets/ilustraciones/P08_aws_invitacion_correo.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P10_aws_consola_buscar_amplify.png" alt="Consola de AWS buscando Amplify" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 10. Buscador (1), AWS Amplify (2) y región (3). <a href="assets/ilustraciones/P10_aws_consola_buscar_amplify.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P11_amplify_deploy_from_github.png" alt="Create app con Deploy from GitHub" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 11. Create app → Deploy from GitHub (1). <a href="assets/ilustraciones/P11_amplify_deploy_from_github.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P12_github_app_only_select_repositories.png" alt="Instalación de la GitHub App" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 12. Only select repositories con tarjeta-digital (1), permisos (2) y confirmar (3). <a href="assets/ilustraciones/P12_github_app_only_select_repositories.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P13_amplify_repositorio_rama.png" alt="Repositorio y rama" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 13. Repositorio (1) y rama main (2). <a href="assets/ilustraciones/P13_amplify_repositorio_rama.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P14_amplify_ajustes_create_and_deploy.png" alt="Ajustes de la app" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 14. App name (1), Root directory ./ (2) y Create and Deploy (3). <a href="assets/ilustraciones/P14_amplify_ajustes_create_and_deploy.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P15_amplify_deployments_estados.png" alt="Deployments" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 15. Estados del despliegue (1) y estado actual (2). <a href="assets/ilustraciones/P15_amplify_deployments_estados.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P16_url_publica_tarjeta.png" alt="Tarjeta en la URL pública" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 16. Tu tarjeta en la URL de producción (1: URL de ejemplo). <a href="assets/ilustraciones/P16_url_publica_tarjeta.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure><p style="font-size:.85rem">Los nombres de botones y campos vienen de la documentación oficial; la disposición y los colores son inventados. Se reemplazarán por capturas reales cuando se haga la prueba en la cuenta de la empresa.</p></div></details>
 
   <h3 class="how">Cómo lo hacemos</h3>
   <ol class="acts">
@@ -594,7 +613,7 @@ nav.side h2.sub{margin-top:18px}
       </ol>
       <div class="note warn" role="note"><strong>No elijas «All repositories»</strong><p>Daría a Amplify acceso a todos tus repositorios. Si aparece un permiso que no esperabas, una solicitud de pago o un cambio de plan, <strong>detente y avisa al facilitador</strong>.</p></div>
       <p class="expect"><strong>Qué debe aparecer:</strong> vuelves a la consola de Amplify y ves tu repositorio en la lista.</p>
-      <details class="more"><summary>Pendiente</summary><div class="in"><p>La documentación no detalla qué permisos pide la GitHub App de Amplify. Se registrarán en la prueba real. <span class="st pend">Pendiente de prueba</span></p></div></details>
+      <details class="more"><summary>Dato pendiente: permisos de la GitHub App</summary><div class="in"><p>La documentación no detalla qué permisos pide la GitHub App de Amplify. Se anotarán durante la prueba real (pendiente 3 de la <a href="#pendientes">lista de pendientes</a>).</p></div></details>
     </li>
     <li>
       <h4>Elige el repositorio, la rama y revisa la configuración <span class="st pend">Pendiente de prueba</span></h4>
@@ -606,7 +625,7 @@ nav.side h2.sub{margin-top:18px}
         <li><strong>Framework</strong>: deja lo que detecte Amplify. No cambies comandos ni variables.</li>
       </ol>
       <p class="expect"><strong>Qué debe aparecer:</strong> un resumen con repositorio <code>tarjeta-digital</code>, rama <code>main</code>, tu App name y Root directory <code>./</code>.</p>
-      <details class="more"><summary>Punto por confirmar</summary><div class="in"><p>La documentación no explica cómo trata Amplify una página HTML sin compilación, como esta tarjeta. Es lo primero que confirmará la prueba real; si falla, el organizador aplicará el plan alternativo. <span class="st pend">Pendiente de prueba</span></p></div></details>
+      <details class="more"><summary>Dato pendiente: página HTML sin compilación</summary><div class="in"><p>La documentación no explica cómo trata Amplify una página HTML sin compilación, como esta tarjeta. Es lo primero que confirmará la prueba real (pendiente 4 de la <a href="#pendientes">lista de pendientes</a>). Si falla, el organizador aplicará el plan alternativo.</p></div></details>
     </li>
     <li>
       <h4>Crea la app y sigue el primer despliegue <span class="st pend">Pendiente de prueba</span></h4>
@@ -620,11 +639,11 @@ nav.side h2.sub{margin-top:18px}
         <caption>Estados de un despliegue (nombres de la documentación; en español pueden aparecer traducidos)</caption>
         <thead><tr><th scope="col">Estado</th><th scope="col">Significa</th><th scope="col">Qué haces</th></tr></thead>
         <tbody>
-          <tr><td>⏳ <strong>En cola</strong> (<em>Queued</em>)</td><td>Espera turno. En el plan Basic se compila un despliegue a la vez.</td><td>Esperar</td></tr>
-          <tr><td>🔄 <strong>En curso</strong> (<em>In progress</em>)</td><td>Amplify está preparando y publicando.</td><td>Esperar</td></tr>
-          <tr><td>✅ <strong>Exitoso</strong></td><td>La versión nueva ya está publicada.</td><td>Abrir la URL</td></tr>
-          <tr><td>❌ <strong>Fallido</strong></td><td>No terminó. Sigue publicada la versión anterior (si existe).</td><td>Ver «Si algo falla»</td></tr>
-          <tr><td>⊘ <strong>Cancelado</strong> (<em>Cancelled</em>)</td><td>Lo sustituyó un despliegue más reciente.</td><td>Mirar el más reciente</td></tr>
+          <tr><td><strong>En cola</strong> (<em>Queued</em>)</td><td>Espera turno. En el plan Basic se compila un despliegue a la vez.</td><td>Esperar</td></tr>
+          <tr><td><strong>En curso</strong> (<em>In progress</em>)</td><td>Amplify está preparando y publicando.</td><td>Esperar</td></tr>
+          <tr><td><strong>Exitoso</strong></td><td>La versión nueva ya está publicada.</td><td>Abrir la URL</td></tr>
+          <tr><td><strong>Fallido</strong></td><td>No terminó. Sigue publicada la versión anterior (si existe).</td><td>Ver «Si algo falla»</td></tr>
+          <tr><td><strong>Cancelado</strong> (<em>Cancelled</em>)</td><td>Lo sustituyó un despliegue más reciente.</td><td>Mirar el más reciente</td></tr>
         </tbody>
       </table></div>
       <p class="expect"><strong>Qué debe aparecer:</strong> el despliegue en estado exitoso y la dirección de tu app con la forma <code>https://&lt;app-name&gt;.amplify.app</code>. <span class="st doc">Documentado</span> Ábrela: debe mostrar tu tarjeta con el cargo «Consultora de Transformación Digital». <strong>Guarda esa URL</strong>.</p>
@@ -663,12 +682,12 @@ nav.side h2.sub{margin-top:18px}
 <section class="mod" id="e4" aria-labelledby="t-e4">
   <div class="kicker">Etapa 4 de 5 · 15 min · GitHub + AWS</div>
   <h2 id="t-e4">Actualizar la tarjeta y comprobar la publicación automática</h2>
-  <div class="meta"><span class="st real">Edición y commit probados en GitHub</span><span class="st pend">Nuevo despliegue pendiente de prueba</span></div>
+  <div class="meta"><span class="st real">Edición y commit probados en GitHub</span><a class="st pend" href="#pendientes">Nuevo despliegue pendiente de prueba</a></div>
 
   <div class="why">
-    <div class="tile"><h4><span>?</span>Qué estamos haciendo</h4><p>Cambiar el cargo de la tarjeta en GitHub, guardarlo con un commit en <code>main</code> y comprobar que Amplify publica la versión nueva.</p></div>
-    <div class="tile"><h4><span>!</span>Por qué lo hacemos</h4><p>Es el corazón del taller: ver que un cambio guardado en el repositorio llega solo a la página publicada, sin volver a configurar nada.</p></div>
-    <div class="tile"><h4><span>⌖</span>Dónde lo hacemos</h4><p>En el editor web de GitHub (archivo <code>index.html</code>, línea 16) y después en la consola de Amplify y en tu URL pública.</p></div>
+    <div class="tile"><h4>Qué vamos a hacer</h4><p>Cambiar el cargo de la tarjeta en GitHub, guardarlo con un commit en <code>main</code> y comprobar que Amplify publica la versión nueva.</p></div>
+    <div class="tile"><h4>Para qué sirve</h4><p>Es el objetivo principal del taller: comprobar que un cambio guardado en el repositorio llega a la página publicada sin volver a configurar nada.</p></div>
+    <div class="tile"><h4>Dónde se hace</h4><p>En el editor web de GitHub (archivo <code>index.html</code>, línea 16) y después en la consola de Amplify y en tu URL pública.</p></div>
   </div>
 
   <h3 class="how">Cómo lo hacemos</h3>
@@ -723,7 +742,7 @@ nav.side h2.sub{margin-top:18px}
         <li>Espera a que llegue a <em>Exitoso</em>, como en la etapa 3.</li>
       </ol>
       <p class="expect"><strong>Qué debe aparecer:</strong> dos despliegues en la lista; el más reciente, exitoso.</p>
-      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P22_amplify_nuevo_despliegue.png" alt="Nuevo despliegue" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 22. Despliegue nuevo iniciado por tu commit en main (1). <a href="assets/ilustraciones/P22_amplify_nuevo_despliegue.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
+      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P22_amplify_nuevo_despliegue.png" alt="Nuevo despliegue" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 22. Despliegue nuevo iniciado por tu commit en main (1). <a href="assets/ilustraciones/P22_amplify_nuevo_despliegue.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
     </li>
     <li>
       <h4>Comprueba el cambio publicado <span class="st pend">Pendiente de prueba</span></h4>
@@ -733,7 +752,7 @@ nav.side h2.sub{margin-top:18px}
         <li>Recarga con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para no ver una copia antigua.</li>
       </ol>
       <p class="expect"><strong>Qué debe aparecer:</strong> la tarjeta con «Líder de Innovación Cloud» en la misma dirección.</p>
-      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P23_url_publica_actualizada.png" alt="Tarjeta actualizada" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 23. La misma URL (1) muestra el cargo nuevo. <a href="assets/ilustraciones/P23_url_publica_actualizada.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
+      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P23_url_publica_actualizada.png" alt="Tarjeta actualizada" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 23. La misma URL (1) muestra el cargo nuevo. <a href="assets/ilustraciones/P23_url_publica_actualizada.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
     </li>
   </ol>
 
@@ -743,7 +762,7 @@ nav.side h2.sub{margin-top:18px}
     <h3>Si algo falla en esta etapa</h3>
     <details><summary>Hice el commit y no empieza ningún despliegue</summary><div class="in"><p>Causas: el commit está en otra rama; el mensaje contiene <code>[skip ci]</code> o <code>[skip amplify]</code>; el cupo de compilación del plan está agotado. Revisa en GitHub la rama y el mensaje del último commit. El facilitador puede lanzar un despliegue manual con <strong>New deployment</strong>. Fuente: <a class="ext" href="https://docs.aws.amazon.com/amplify/latest/userguide/continuous-deployment.html" target="_blank" rel="noopener noreferrer">Continuous deployment</a>.</p></div></details>
     <details><summary>No veo el cambio en la página</summary><div class="in"><p>Confirma que el despliegue más reciente terminó con éxito. Recarga con <kbd>Ctrl</kbd> + <kbd>F5</kbd> o abre la URL en una ventana privada. Comprueba que editaste <code>index.html</code> en <code>main</code>.</p></div></details>
-    <details><summary>La página se ve en blanco o sin colores</summary><div class="in"><p>Probablemente se borró una etiqueta al editar. Compara tu archivo con <code>assets/plantilla-tarjeta/index.html</code>, corrige la línea y haz otro commit.</p></div></details>
+    <details><summary>La página se ve en blanco o sin colores</summary><div class="in"><p>Probablemente se borró una etiqueta al editar. Compara tu archivo con el original (<a href="assets/plantilla-tarjeta/index.html" download="index.html">descargar index.html</a>), corrige la línea y haz otro commit.</p></div></details>
     <details><summary>El botón Commit changes… está gris</summary><div class="in"><p>Todavía no hay ningún cambio en el archivo. Comprueba que escribiste en la línea 16.</p></div></details>
     <details><summary>Hice varios commits seguidos</summary><div class="in"><p>Cada commit lanza un despliegue. En el plan Basic se compilan de uno en uno, y los más antiguos pueden quedar cancelados. Mira siempre el más reciente.</p></div></details>
   </div>
@@ -766,12 +785,12 @@ nav.side h2.sub{margin-top:18px}
 <section class="mod" id="e5" aria-labelledby="t-e5">
   <div class="kicker">Etapa 5 de 5 · 10 min · Cierre</div>
   <h2 id="t-e5">Verificar y cerrar el ejercicio</h2>
-  <div class="meta"><span class="st pend">Limpieza en AWS pendiente de prueba</span></div>
+  <div class="meta"><a class="st pend" href="#pendientes">Limpieza en AWS pendiente de prueba</a></div>
 
   <div class="why">
-    <div class="tile"><h4><span>?</span>Qué estamos haciendo</h4><p>Confirmar el resultado, identificar bien la URL pública y dejar todo cerrado de forma segura.</p></div>
-    <div class="tile"><h4><span>!</span>Por qué lo hacemos</h4><p>Una app publicada sigue accesible y puede consumir recursos. Cerrar bien evita accesos innecesarios y costos inesperados.</p></div>
-    <div class="tile"><h4><span>⌖</span>Dónde lo hacemos</h4><p>En tu URL pública, en la consola de Amplify (responsable de la cuenta) y en la configuración de tu cuenta de GitHub.</p></div>
+    <div class="tile"><h4>Qué vamos a hacer</h4><p>Confirmar el resultado, identificar bien la URL pública y dejar todo cerrado de forma segura.</p></div>
+    <div class="tile"><h4>Para qué sirve</h4><p>Una app publicada sigue accesible y puede consumir recursos. Cerrar bien evita accesos innecesarios y costos inesperados.</p></div>
+    <div class="tile"><h4>Dónde se hace</h4><p>En tu URL pública, en la consola de Amplify (responsable de la cuenta) y en la configuración de tu cuenta de GitHub.</p></div>
   </div>
 
   <h3 class="how">Cómo lo hacemos</h3>
@@ -785,7 +804,7 @@ nav.side h2.sub{margin-top:18px}
         <li>Comprueba que se ven los estilos (borde superior verde y círculo con «LG») y el cargo nuevo.</li>
       </ol>
       <p class="expect"><strong>Qué debe aparecer:</strong> tu tarjeta actualizada, sin iniciar sesión.</p>
-      <details class="more"><summary>¿Dónde encuentro la URL si la perdí?</summary><div class="in"><p>En la consola de Amplify, en la página de tu app o en el detalle del despliegue. La ubicación exacta en pantalla se confirmará en la prueba real. <span class="st pend">Pendiente de prueba</span></p></div></details>
+      <details class="more"><summary>¿Dónde encuentro la URL si la perdí?</summary><div class="in"><p>En la consola de Amplify, en la página de tu app o en el detalle del despliegue. La ubicación exacta en pantalla se confirmará en la prueba real (pendiente 7 de la <a href="#pendientes">lista de pendientes</a>).</p></div></details>
     </li>
     <li>
       <h4>Reto extra (opcional)</h4>
@@ -800,7 +819,7 @@ nav.side h2.sub{margin-top:18px}
         <li>En la app: menú izquierdo <strong>Settings</strong> → <strong>Delete app</strong> → confirma con <strong>Delete</strong>. La app no se puede recuperar. <span class="st doc">Documentado</span></li>
       </ol>
       <p class="expect"><strong>Qué debe aparecer:</strong> la app desaparece de la lista (puede tardar unos minutos) y la URL deja de mostrar la tarjeta.</p>
-      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P24_amplify_delete_app.png" alt="Eliminar la app" loading="lazy"></div><figcaption><span class="src ilu">◇ Ilustración orientativa · no es una captura real</span><br>Paso 24. Settings → Delete app (1) y confirmación Delete (2). <a href="assets/ilustraciones/P24_amplify_delete_app.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
+      <details class="more"><summary>Ver ilustración (no es una captura real)</summary><div class="in"><figure class="shot"><div class="shot-img"><img src="assets/ilustraciones/P24_amplify_delete_app.png" alt="Eliminar la app" loading="lazy"></div><figcaption><span class="src ilu">Ilustración orientativa · no es una captura real</span><br>Paso 24. Settings → Delete app (1) y confirmación Delete (2). <a href="assets/ilustraciones/P24_amplify_delete_app.png" target="_blank" rel="noopener noreferrer">Ampliar imagen</a></figcaption></figure></div></details>
       <details class="more"><summary>Lo que queda después de borrar</summary><div class="in"><p>Los registros de CloudWatch en <code>/aws/amplifygen3/&lt;nombre-app&gt;/</code> se conservan; el responsable decide si los borra. Fuente: <a class="ext" href="https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-delete-app.html" target="_blank" rel="noopener noreferrer">Delete your app</a>.</p></div></details>
     </li>
     <li>
@@ -828,17 +847,59 @@ nav.side h2.sub{margin-top:18px}
     </ul>
   </div>
 
-  <div id="doneMsg" class="note ok" role="status" hidden><strong>¡Taller completado!</strong><p>Publicaste tu tarjeta, la actualizaste con un commit y cerraste el ejercicio.</p></div>
+  <div id="doneMsg" class="note ok" role="status" hidden><strong>Taller completado</strong><p>Publicaste tu tarjeta, la actualizaste con un commit y cerraste el ejercicio.</p></div>
   <p><button class="btn ghost" type="button" id="resetBtn">Reiniciar mi avance</button></p>
   <p style="font-size:.88rem;color:var(--ink2)" id="storageNote">Tu avance se guarda solo en este navegador y este equipo. No se envía a nadie. «Reiniciar mi avance» lo borra.</p>
-  <div class="pager"><a class="btn ghost" href="#e4">← Etapa 4</a><a class="btn ghost" href="#inicio">⌂ Volver a la bienvenida</a></div>
+  <div class="pager"><a class="btn ghost" href="#e4">← Etapa 4</a><a class="btn" href="#pendientes">Pendientes de prueba →</a></div>
+</section>
+
+<!-- ================= PENDIENTES ================= -->
+<section class="mod" id="pendientes" aria-labelledby="t-pend">
+  <div class="kicker">Material de apoyo · Estado de validación</div>
+  <h2 id="t-pend">Pendientes de prueba</h2>
+  <div class="meta"><span class="st pend">8 actividades pendientes</span><span class="st real">Pasos de GitHub probados el 14 y 15/12/2026</span></div>
+  <p class="lead">Estas actividades siguen la documentación oficial de AWS, pero todavía no se han ejecutado en la cuenta de la empresa. Seguirán marcadas como pendientes hasta que se prueben y quede evidencia. Ninguna se da por completada solo porque esté documentada.</p>
+
+  <h3>Qué se necesita antes de probar</h3>
+  <ul>
+    <li>Una cuenta AWS de Periferia IT Group autorizada para el taller, con un responsable designado. Responsable: [Dato pendiente de confirmar].</li>
+    <li>Una invitación a esa cuenta para la persona que hará la prueba, con permisos para usar AWS Amplify. No se usan cuentas ni medios de pago personales.</li>
+    <li>La región de AWS que se usará en el taller. Región: [Dato pendiente de confirmar].</li>
+    <li>Un repositorio de prueba <code>tarjeta-digital</code> en GitHub con <code>index.html</code> y <code>styles.css</code> en la raíz (etapa 2, ya probada).</li>
+  </ul>
+
+  <h3>Actividades pendientes</h3>
+  <div class="tw"><table class="pend">
+    <caption class="sr">Actividades pendientes de prueba, requisitos y condiciones de validación</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Actividad</th><th scope="col">Dónde está en la guía</th><th scope="col">Se da por validada cuando…</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Aceptar la invitación y entrar a la consola de AWS</td><td><a href="#e3">Etapa 3, acción A</a></td><td>La persona invitada entra a la consola sin que se le pidan datos de pago ni cambio de plan.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>2</td><td>Abrir AWS Amplify y elegir <em>Deploy from GitHub</em></td><td><a href="#e3">Etapa 3, acción B</a></td><td>La dirección contiene <code>amplifygen3</code> y el botón abre la página de GitHub.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>3</td><td>Instalar la GitHub App de Amplify limitada a <code>tarjeta-digital</code></td><td><a href="#e3">Etapa 3, acción C</a></td><td>Se anotan los permisos que pide y el acceso queda en <em>Only select repositories</em> con un único repositorio.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>4</td><td>Elegir repositorio, rama <code>main</code> y Root directory <code>./</code></td><td><a href="#e3">Etapa 3, acción D</a></td><td>Amplify acepta la página HTML sin compilación y no hace falta cambiar comandos.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>5</td><td>Primer despliegue y URL pública</td><td><a href="#e3">Etapa 3, acción E</a></td><td>El despliegue termina como exitoso, se anota cuánto tardó y la URL <code>https://&lt;app-name&gt;.amplify.app</code> muestra la tarjeta.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>6</td><td>Despliegue automático después del commit</td><td><a href="#e4">Etapa 4, acciones E y F</a></td><td>El commit en <code>main</code> inicia un despliegue nuevo sin intervención y la misma URL muestra el cargo nuevo.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>7</td><td>Ubicar la URL de la app en la consola</td><td><a href="#e5">Etapa 5, acción A</a></td><td>Se identifica en qué pantalla aparece la URL y se documenta con una captura.</td><td><span class="st pend">Pendiente</span></td></tr>
+      <tr><td>8</td><td>Eliminar la app de Amplify</td><td><a href="#e5">Etapa 5, acción C</a></td><td>La app desaparece de la lista y la URL deja de mostrar la tarjeta.</td><td><span class="st pend">Pendiente</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Evidencia que debe quedar de cada prueba</h3>
+  <ul>
+    <li>Fecha de la prueba y persona que la hizo.</li>
+    <li>Capturas reales de cada pantalla, con correos, nombres de usuario, ID de cuenta y fotos ocultos.</li>
+    <li>Resultado: correcto, o el mensaje de error exacto si algo falla.</li>
+    <li>Si aparece un costo, una solicitud de pago o un permiso inesperado, la prueba se detiene y se informa al responsable.</li>
+  </ul>
+  <div class="note info" role="note"><strong>Qué cambia en la guía cuando se valide</strong><p>Cada actividad validada pasará de <span class="st pend">Pendiente de prueba</span> a <span class="st real">Probado</span>, y sus ilustraciones se reemplazarán por las capturas reales. Mientras tanto, las ilustraciones solo muestran el orden de los pasos.</p></div>
+  <div class="pager"><a class="btn ghost" href="#e5">← Etapa 5</a><a class="btn" href="#video">Video →</a></div>
 </section>
 
 <!-- ================= VIDEO ================= -->
 <section class="mod" id="video" aria-labelledby="t-video">
   <div class="kicker">Material de apoyo</div>
   <h2 id="t-video">Video del recorrido</h2>
-  <div class="meta"><span class="chip">⏱ <span id="vidDur">1 min</span></span><span class="st real">Capturas reales</span><span class="st ilu">Ilustraciones de AWS</span><span class="chip">Sin audio · con subtítulos</span></div>
+  <div class="meta"><span class="chip">Duración: <span id="vidDur">2 min</span></span><span class="st real">Capturas reales</span><span class="st ilu">Ilustraciones de AWS</span><span class="chip">Sin audio · con subtítulos</span></div>
   <div class="note warn" role="note">
     <strong>Combina capturas reales e ilustraciones</strong>
     <p>El video recorre los 26 pasos del taller. Cada imagen lleva una etiqueta: <strong>Captura real</strong> (guía, GitHub y página de acceso de AWS) o <strong>Ilustración orientativa</strong> (pantallas de la consola de AWS, que aún no se han podido probar). La URL <code>tarjeta-tunombre.amplify.app</code> es un ejemplo.</p>
@@ -862,7 +923,7 @@ nav.side h2.sub{margin-top:18px}
       <li>Cierre con el estado del taller al 16/12/2026.</li>
     </ol>
   </div></details>
-  <div class="pager"><a class="btn ghost" href="#inicio">← Bienvenida</a><a class="btn" href="#e1">Ir a la etapa 1 →</a></div>
+  <div class="pager"><a class="btn ghost" href="#pendientes">← Pendientes de prueba</a><a class="btn" href="#glosario">Glosario →</a></div>
 </section>
 
 <!-- ================= GLOSARIO ================= -->
@@ -927,13 +988,13 @@ nav.side h2.sub{margin-top:18px}
     <li><a class="ext" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener noreferrer">Crear un repositorio</a> · <a class="ext" href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener noreferrer">Subir archivos</a> · <a class="ext" href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files" target="_blank" rel="noopener noreferrer">Editar archivos</a> · <a class="ext" href="https://docs.github.com/en/pull-requests/reference/commits" target="_blank" rel="noopener noreferrer">Commits</a></li>
     <li><a class="ext" href="https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps" target="_blank" rel="noopener noreferrer">Revisar, limitar o desinstalar GitHub Apps</a></li>
   </ul>
-  <div class="pager"><a class="btn ghost" href="#glosario">← Glosario</a><a class="btn ghost" href="#inicio">⌂ Bienvenida</a></div>
+  <div class="pager"><a class="btn ghost" href="#glosario">← Glosario</a><a class="btn ghost" href="#inicio">Volver a la bienvenida</a></div>
 </section>
 </main>
 </div>
 
 <footer class="site">
-  <p>Guía del taller práctico de AWS Amplify · Periferia IT Group · Versión 2.1 · 16/12/2026. AWS, AWS Amplify y GitHub son marcas de sus propietarios. La paleta y las tipografías son una adaptación del sitio público de Periferia IT Group, no un manual de marca oficial. Los datos de la tarjeta y las URL de ejemplo son ficticios. En las capturas reales se ocultaron el usuario y las fotos de perfil.</p>
+  <p>Guía del taller práctico de AWS Amplify · Periferia IT Group · Versión 2.2 · 16/12/2026. AWS, AWS Amplify y GitHub son marcas de sus propietarios. La paleta y las tipografías son una adaptación del sitio público de Periferia IT Group, no un manual de marca oficial. Los datos de la tarjeta y las URL de ejemplo son ficticios. En las capturas reales se ocultaron el usuario y las fotos de perfil.</p>
 </footer>
 
 <script>
@@ -941,8 +1002,8 @@ nav.side h2.sub{margin-top:18px}
   'use strict';
   var doc=document.documentElement; doc.classList.add('js');
   var STAGES=['e1','e2','e3','e4','e5'];
-  var ids=['inicio'].concat(STAGES,['video','glosario','recursos']);
-  var names={inicio:'Bienvenida',video:'Video',glosario:'Glosario',recursos:'Recursos'};
+  var ids=['inicio'].concat(STAGES,['pendientes','video','glosario','recursos']);
+  var names={inicio:'Bienvenida',pendientes:'Pendientes',video:'Video',glosario:'Glosario',recursos:'Recursos'};
   var navLinks=[].slice.call(document.querySelectorAll('nav.side a'));
   var menu=document.getElementById('menu'), menuBtn=document.getElementById('menuBtn');
   var topBar=document.querySelector('.top');
@@ -992,11 +1053,11 @@ nav.side h2.sub{margin-top:18px}
     var doneStages=0;
     STAGES.forEach(function(st){
       var box=document.querySelector('.stage-check[data-stage="'+st+'"]'), bs=[].slice.call(box.querySelectorAll('input')), n=bs.filter(function(b){return b.checked;}).length, all=n===bs.length;
-      box.querySelector('.cnt').textContent=n+' de '+bs.length+(all?' · etapa completada ✓':'');
+      box.querySelector('.cnt').textContent=n+' de '+bs.length+(all?' · etapa completada':'');
       box.classList.toggle('complete',all); if(all) doneStages++;
       var a=menu.querySelector('a[href="#'+st+'"]'), ok=a.querySelector('.ok');
-      if(all&&!ok){ ok=document.createElement('span'); ok.className='ok'; ok.textContent='✓'; ok.setAttribute('aria-label','completada'); a.appendChild(ok); } else if(!all&&ok){ ok.remove(); }
-      var m=document.querySelector('.ok-mark[data-for="'+st+'"]'); if(m) m.textContent=all?'✓':'';
+      if(all&&!ok){ ok=document.createElement('span'); ok.className='ok'; ok.setAttribute('role','img'); ok.setAttribute('aria-label','completada'); a.appendChild(ok); } else if(!all&&ok){ ok.remove(); }
+      var m=document.querySelector('.ok-mark[data-for="'+st+'"]'); if(m) m.textContent=all?'Completada':'';
     });
     var c=boxes.filter(function(b){return b.checked;}).length, tot=boxes.length;
     document.getElementById('progFill').style.width=(tot?c/tot*100:0)+'%';
@@ -1017,7 +1078,7 @@ nav.side h2.sub{margin-top:18px}
     btn.addEventListener('click',function(){
       var txt=btn.getAttribute('data-copy'), label=btn.getAttribute('data-label')||btn.textContent;
       btn.setAttribute('data-label',label);
-      function ok(){ btn.textContent='Copiado ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=label; btn.classList.remove('ok'); },2000); }
+      function ok(){ btn.textContent='Copiado'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=label; btn.classList.remove('ok'); },2000); }
       function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent='Selecciona y copia'; } ta.remove(); }
       if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok,fallback); } else fallback();
     });
