@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Montserrat, Arial, sans-serif;
+  color: #101614;
+  background: linear-gradient(160deg, #f4fbf6 0%, #e4f1e8 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.tarjeta {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 20px;
+  border-top: 10px solid #063635;
+  box-shadow: 0 20px 50px rgba(6, 54, 53, 0.18);
+  padding: 40px 44px;
+}
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: #063635; color: #6dfd8c;
+  font-family: Outfit, sans-serif; font-size: 34px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+h1 { font-family: Outfit, sans-serif; font-weight: 600; font-size: 38px; color: #063635; margin-top: 22px; }
+.cargo { font-size: 20px; font-weight: 600; color: #15601d; margin-top: 6px; }
+.descripcion { font-size: 16px; line-height: 1.6; color: #45504b; margin-top: 16px; }
+.contacto {
+  display: grid; grid-template-columns: 110px 1fr; row-gap: 8px;
+  margin-top: 24px; padding-top: 20px; border-top: 1px solid #e3e9e5; font-size: 16px;
+}
+.contacto dt { color: #5b6661; }
+.pie { margin-top: 26px; font-size: 12px; color: #7a8580; }
+@media (max-width: 480px) { .tarjeta { padding: 28px 24px; } h1 { font-size: 30px; } }
