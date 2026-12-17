@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laura Gómez · Tarjeta digital</title>
+  <meta name="description" content="Tarjeta digital de ejemplo con datos ficticios para el taller práctico de AWS Amplify.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="pagina">
+    <article class="tarjeta" aria-labelledby="nombre">
+      <!-- DATOS PRINCIPALES: iniciales, nombre, cargo y empresa (todos ficticios) -->
+      <div class="avatar" aria-hidden="true">LG</div>
+      <h1 id="nombre" class="nombre">Laura Gómez</h1>
+      <p class="cargo">Consultora de Transformación Digital</p>
+      <p class="empresa">Empresa Ejemplo S.A.S.</p>
+
+      <!-- DESCRIPCIÓN: una o dos frases sobre el perfil profesional -->
+      <p class="descripcion">Acompaño a equipos en la adopción de servicios en la nube.</p>
+
+      <!-- CONTACTO: cambia el texto visible y también el valor de href -->
+      <section class="seccion" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto" class="seccion__titulo">Contacto</h2>
+        <ul class="contacto">
+          <li>
+            <span class="contacto__etiqueta">Correo</span>
+            <a class="contacto__valor" href="mailto:laura.gomez@example.com">laura.gomez@example.com</a>
+          </li>
+          <li>
+            <span class="contacto__etiqueta">Teléfono</span>
+            <a class="contacto__valor" href="tel:+573000000000">+57 300 000 0000</a>
+          </li>
+          <li>
+            <span class="contacto__etiqueta">Ubicación</span>
+            <span class="contacto__valor">Bogotá, Colombia</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ENLACES PROFESIONALES: sustituye las direcciones por tus perfiles -->
+      <section class="seccion" aria-labelledby="titulo-enlaces">
+        <h2 id="titulo-enlaces" class="seccion__titulo">Enlaces profesionales</h2>
+        <ul class="enlaces">
+          <li>
+            <a class="enlace" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span class="enlace__nota">(ejemplo)</span><span class="oculto"> · se abre en otra pestaña</span>
+            </a>
+          </li>
+          <li>
+            <a class="enlace" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              GitHub <span class="enlace__nota">(ejemplo)</span><span class="oculto"> · se abre en otra pestaña</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <p class="pie">Taller práctico AWS Amplify · Periferia IT Group · Datos ficticios</p>
+    </article>
+  </main>
+</body>
+</html>
